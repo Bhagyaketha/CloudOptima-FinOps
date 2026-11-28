@@ -1,0 +1,64 @@
+test_id,test_category,test_name,expected_result,actual_result,test_status
+1,"Positive Testing","TC01 - Valid department insertion","Insert succeeds and rollback removes record","Inserted: 1, After rollback: 0",PASS
+2,"Primary Key","TC02 - Duplicate primary key rejection","Error 1062","Error 1062",PASS
+3,"Foreign Key","TC03 - Invalid department reference","Error 1452","Error 1452",PASS
+4,"Foreign Key","TC04 - Referenced department deletion","Error 1451","Error 1451",PASS
+5,"UNIQUE Constraint","TC05 - Duplicate department name","Error 1062","Error 1062",PASS
+6,"UNIQUE Constraint","TC06 - Duplicate monthly budget","Error 1062","Error 1062",PASS
+7,"NOT NULL Constraint","TC07 - Missing mandatory department name","Error 1048","Error 1048",PASS
+8,"CHECK Constraint","TC08 - Negative service price","Error 3819","Error 3819",PASS
+9,"CHECK Constraint","TC09 - Invalid budget month","Error 3819","Error 3819",PASS
+10,"CHECK Constraint","TC10 - Negative allocated budget","Error 3819","Error 3819",PASS
+11,"CHECK Constraint","TC11 - Invalid utilization percentage","Error 3819","Error 3819",PASS
+12,"CHECK Constraint","TC12 - Invalid budget threshold","Error 3819","Error 3819",PASS
+13,"Generated Column","TC13 - Automatic expense calculation","0 mismatches","0 mismatches",PASS
+14,"View Testing","TC14 - vw_resource_details","30 records","30 records",PASS
+15,"View Testing","TC15 - vw_department_expenses","10 records","10 records",PASS
+16,"View Testing","TC16 - vw_provider_expenses","10 records","10 records",PASS
+17,"View Testing","TC17 - vw_monthly_budget_status","30 records","30 records",PASS
+18,"View Testing","TC18 - vw_low_utilization","20 records","20 records",PASS
+19,"Function Testing","TC19 - fn_calculate_cost",55.00,55.00,PASS
+20,"Function Testing","TC20 - fn_budget_percentage",80.00,80.00,PASS
+21,"Function Testing","TC21 - Division by zero handling",NULL,NULL,PASS
+22,"Function Testing","TC22 - Low utilization classification",Underutilized,Underutilized,PASS
+23,"Function Testing","TC23 - Moderate utilization classification","Moderately Utilized","Moderately Utilized",PASS
+24,"Function Testing","TC24 - High utilization classification","Highly Utilized","Highly Utilized",PASS
+25,"Function Testing","TC25 - fn_estimated_savings",300.00,300.00,PASS
+26,"Function Testing","TC26 - Invalid savings percentage",NULL,NULL,PASS
+27,"Procedure Testing","TC27 - sp_total_cloud_expense",16794.20,16794.20,PASS
+28,"Procedure Testing","TC28 - sp_adjust_budget",1100.00,1100.00,PASS
+29,"Procedure Testing","TC29 - sp_department_expenses","Successful execution","Executed successfully",PASS
+30,"Procedure Testing","TC30 - sp_resource_usage","Successful execution","Executed successfully",PASS
+31,"Procedure Testing","TC31 - Invalid resource registration","Error 1644","Error 1644",PASS
+32,"Procedure Testing","TC32 - Stopped resource registration","Error 1644","Error 1644",PASS
+33,"Procedure Testing","TC33 - Negative usage registration","Error 1644","Error 1644",PASS
+34,"Procedure Testing","TC34 - Invalid utilization registration","Error 1644","Error 1644",PASS
+35,"Trigger Testing","TC35 - Stopped resource validation","Error 1644","Error 1644",PASS
+36,"Trigger Testing","TC36 - Hourly usage above 24 hours","Error 1644","Error 1644",PASS
+37,"Trigger Testing","TC37 - Automatic low utilization alert","1 alert and 0 remaining test usage records","Alerts: 1, Remaining usage: 0",PASS
+38,"Trigger Testing","TC38 - Automatic budget exceeded alert","1 open alert and original count restored","Before: 0, During: 1, After: 0",PASS
+39,"Trigger Testing","TC39 - Automatic resolution timestamp","Resolved with non-NULL timestamp","Resolved, 2026-11-27 20:03:32",PASS
+40,"Trigger Testing","TC40 - Resource deletion protection","Error 1644","Error 1644",PASS
+41,"Cursor Testing","TC41 - Monthly budget review","7 new alerts","7 new alerts",PASS
+42,"Cursor Testing","TC42 - Duplicate budget alert prevention","0 additional alerts","0 additional alerts",PASS
+43,"Cursor Testing","TC43 - Budget review without usage data","0 new alerts","0 new alerts",PASS
+44,"Cursor Testing","TC44 - Invalid budget review month","Error 1644","Error 1644",PASS
+45,"Transaction Testing","TC45 - Complete rollback","Original budget restored","Before: 1500.00, Modified: 2000.00, Restored: 1500.00",PASS
+46,"Transaction Testing","TC46 - Partial rollback using SAVEPOINT","First change retained, second reverted","Budget 21: 2000.00, Budget 22: 1000.00",PASS
+47,"Transaction Testing","TC47 - Read-only transaction commit","100 usage records","100 usage records",PASS
+48,"Business Report","TC48 - Total recorded cloud expense",16794.20,16794.20,PASS
+49,"Business Report","TC49 - November allocated budget",19000.00,19000.00,PASS
+50,"Business Report","TC50 - Budget exceeded departments","3 departments","3 departments",PASS
+51,"Business Report","TC51 - Budget warning departments","4 departments","4 departments",PASS
+52,"Business Report","TC52 - Departments within budget","3 departments","3 departments",PASS
+53,"Business Report","TC53 - Running cloud resources","25 resources","25 resources",PASS
+54,"Business Report","TC54 - Stopped cloud resources","3 resources","3 resources",PASS
+55,"Business Report","TC55 - Terminated cloud resources","2 resources","2 resources",PASS
+56,"Business Report","TC56 - Resources without usage records","10 resources","10 resources",PASS
+57,"Business Report","TC57 - Original open alerts","20 alerts","20 alerts",PASS
+58,"Business Report","TC58 - Department expense consistency",16794.20,16794.20,PASS
+59,"Business Report","TC59 - Provider expense consistency",16794.20,16794.20,PASS
+60,"Regression Testing","TC60 - Original sample record preservation","245 records","245 records",PASS
+61,"Regression Testing","TC61 - Original expense preservation",16794.20,16794.20,PASS
+62,"Regression Testing","TC62 - Original budget preservation",19000.00,19000.00,PASS
+63,"Regression Testing","TC63 - Original alert preservation","20 alerts","20 alerts",PASS
